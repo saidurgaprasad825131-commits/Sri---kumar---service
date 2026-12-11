@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sri Kumar Service | Jio & Airtel</title>
+<style>
+:root{--navy:#071d49;--blue:#0866cc;--red:#e32636;--ink:#172033;--muted:#64748b;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(125deg,#071d49,#123c7b);color:#fff;padding:24px 18px 38px}.wrap{max-width:980px;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.8px;font-size:20px}.pill{font-size:12px;background:#0b7a45;padding:7px 10px;border-radius:30px}.hero{padding:36px 0 10px}.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px}.hero p{color:#dbeafe;margin:0;font-size:17px}
+main{max-width:980px;margin:-18px auto 50px;padding:0 16px}.section{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #0b1d3a0b}h2{font-size:21px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.plan{border-radius:15px;padding:18px;border:1px solid #e5eaf2}.jio{background:#edf5ff}.airtel{background:#fff0f1}.plan h3{font-size:23px;margin:0 0 12px}.jio h3,.jio strong{color:var(--blue)}.airtel h3,.airtel strong{color:var(--red)}
+label{display:block;font-weight:700;margin:12px 0 7px}input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:white}button,.btn{border:0;border-radius:11px;padding:13px 17px;background:var(--navy);color:white;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}button.green{background:#128c4a}button.red{background:#b42332}.result{margin-top:12px;padding:13px;border-radius:10px;background:#f1f5f9;line-height:1.5}.small{color:var(--muted);font-size:13px;line-height:1.5}.trackrow{display:grid;grid-template-columns:1fr auto;gap:9px}.trackrow button{white-space:nowrap}.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #e5eaf2}th{color:#475569}.status{font-weight:700}.done{color:#128c4a}.pending{color:#b7791f}.adminbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.adminbar button{padding:10px 13px}
+footer{text-align:center;color:var(--muted);padding:10px 16px 35px;font-size:13px}.wa{position:fixed;right:18px;bottom:18px;background:#16a34a;color:white;text-decoration:none;border-radius:50px;padding:15px 18px;font-weight:800;box-shadow:0 8px 24px #0003}
+@media(max-width:520px){.trackrow{grid-template-columns:1fr}.trackrow button{width:100%}.section{padding:18px}table{font-size:12px}th,td{padding:8px 4px}}
+</style></head>
+<body>
+<header><nav class="wrap"><div class="brand">SRI KUMAR SERVICE</div><div class="pill">SIM SERVICES</div></nav><div class="wrap hero"><h1>Your Network, Your Choice!</h1><p>Jio & Airtel New SIM • MNP Porting • SIM Replacement</p></div></header>
+<main>
+<section class="section"><h2>Our Services</h2><div class="grid"><div class="plan jio"><h3>JIO</h3><p>New SIM • MNP Porting</p></div><div class="plan airtel"><h3>AIRTEL</h3><p>New SIM • MNP Porting • SIM Replacement</p></div></div></section>
+<section class="section"><h2>MNP 90-Day Eligibility Check</h2><p class="small">Enter how many days you have used your current mobile connection.</p><label for="days">Current SIM usage (days)</label><input id="days" type="number" min="0" placeholder="Example: 95"><button style="margin-top:12px" onclick="checkDays()">Check eligibility</button><div id="eligibility" class="result">Your result will appear here.</div><p class="small">Basic 90-day check only. Other operator porting rules and verification may apply.</p></section>
+
+
+<section class="section"><h2>Request a New SIM or MNP</h2><div class="grid"><div><label for="custName">Your name</label><input id="custName" placeholder="Enter your name"></div><div><label for="custPhone">Mobile number</label><input id="custPhone" inputmode="tel" placeholder="Enter mobile number"></div><div><label for="currentNetwork">Current SIM operator</label><select id="currentNetwork" onchange="updateNetworkOptions('currentNetwork','network')"><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option><option>Other</option></select></div><div><label for="network">Which network do you want to change to?</label><select id="network"><option>Jio</option><option>Airtel</option></select></div><div><label for="service">Choose service</label><select id="service"><option>New SIM</option><option>MNP Porting</option><option>Airtel SIM Replacement</option></select></div></div><div style="margin-top:14px"><button type="button" onclick="captureCustomerLocation()">Share my current location</button><div id="locationMsg" class="small" style="margin-top:7px">Location is optional and is shared only when you tap the button and allow browser permission.</div></div><button class="green" style="margin-top:16px;width:100%" onclick="sendRequest()">Send request on WhatsApp</button></section>
+<section class="section"><div class="adminbar"><h2 style="margin:0">Admin Panel</h2><button id="loginToggle" onclick="showLogin()">Admin Login</button></div>
+<div id="loginArea" class="hidden"><p class="small">Sign in to add orders and update their status on this device.</p><label for="adminPass">Admin password</label><input id="adminPass" type="password" placeholder="Enter admin password"><button style="margin-top:12px" onclick="login()">Login</button><div id="loginMsg" class="small"></div></div>
+<div id="adminArea" class="hidden"><div class="adminbar"><p><b>Signed in as Admin</b></p><button class="red" onclick="logout()">Logout</button></div>
+<div class="section" style="border:1px solid #dbe4f0;margin-top:16px">
+<h3 style="margin-top:0">Customer Search</h3>
+<p class="small">Search customer details using mobile number, UPC code, or Order ID.</p>
+<label for="adminSearch">Mobile number / UPC code / Order ID</label>
+<div class="trackrow"><input id="adminSearch" placeholder="Enter mobile number, UPC code or Order ID"><button onclick="adminSearchCustomer()">Search</button></div>
+<div id="adminSearchResult" class="result">Search results will appear here.</div>
+</div>
+<div class="section" style="border:1px solid #dbe4f0;margin-top:16px">
+<h3 style="margin-top:0">Customer Order Tracking</h3>
+<p class="small">Track order status separately. Enter the customer's Order ID or mobile number.</p>
+<label for="adminTrack">Order ID / Mobile number</label>
+<div class="trackrow"><input id="adminTrack" placeholder="Enter Order ID or mobile number"><button onclick="adminTrackCustomer()">Track</button></div>
+<div id="adminTrackResult" class="result">Tracking details will appear here.</div>
+</div>
+<h3>Customer summary</h3><div class="grid" id="summaryCards">
+<div class="plan"><div class="small">Total customers</div><h3 id="totalCount">0</h3></div>
+<div class="plan"><div class="small">Completed</div><h3 id="completedCount" class="done">0</h3></div>
+<div class="plan"><div class="small">Pending</div><h3 id="pendingCount" class="pending">0</h3></div>
+<div class="plan"><div class="small">Today's orders</div><h3 id="todayCount">0</h3></div>
+</div>
+<div class="adminbar" style="margin-top:16px"><h3 style="margin:0">Reports</h3><button type="button" onclick="downloadCSV()">Download Excel-compatible CSV</button></div>
+<p id="dailyReport" class="result">Daily report will appear here.</p>
+<h3>Add customer order</h3><div class="grid"><div><label for="newName">Customer name</label><input id="newName" placeholder="Name"></div><div><label for="newPhone">Mobile number</label><input id="newPhone" placeholder="Mobile number"></div><div><label for="newCurrentNetwork">Current SIM operator</label><select id="newCurrentNetwork" onchange="updateNetworkOptions('newCurrentNetwork','newNetwork')"><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option><option>Other</option></select></div><div><label for="newNetwork">Changing to</label><select id="newNetwork"><option>Jio</option><option>Airtel</option></select></div><div><label for="newService">Service</label><select id="newService"><option>New SIM</option><option>MNP Porting</option><option>Airtel SIM Replacement</option></select></div><div><label for="newStatus">Initial status</label><select id="newStatus"><option>Not Completed</option><option>Completed</option></select></div>
+<div><label for="newUpc">UPC code (MNP porting, optional)</label><input id="newUpc" placeholder="Enter customer UPC code" autocomplete="off"></div>
+<div><label for="newUpcExpiry">UPC expiry date</label><input id="newUpcExpiry" type="date"></div>
+<div><label for="newAmount">Amount collected (₹)</label><input id="newAmount" type="number" min="0" step="0.01" placeholder="Enter amount collected"></div>
+<div><label for="newLocation">Customer Google Maps link (optional)</label><input id="newLocation" placeholder="Paste customer location link"></div></div><button style="margin-top:14px" onclick="addOrder()">Save order</button><div id="adminMsg" class="result">Saved orders appear below in Customer orders. Current storage: this browser only.</div>
+<h3>Customer orders</h3><div style="overflow-x:auto"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Current SIM → New network</th><th>Service</th><th>UPC code</th><th>Status</th><th>Customer location</th><th>Update</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+</div></section>
+</main><footer>© Sri Kumar Service • Jio & Airtel SIM Services</footer>
+<a class="wa" href="https://wa.me/919398050136?text=Hello%20Sri%20Kumar%20Service%2C%20I%20need%20SIM%20service." target="_blank" rel="noopener">WhatsApp Us</a>
+<script>
+const ADMIN_PASSWORD='Kumar@123'; // Demo-only password: client-side passwords are NOT secure for a public website.
+const KEY='sriKumarServiceOrdersV1';let isAdmin=false;let customerLocation=null;
+function getOrders(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function saveOrders(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function checkDays(){const v=document.getElementById('days').value,o=document.getElementById('eligibility');if(v===''||Number(v)<0){o.textContent='Please enter a valid number of days.';return}o.textContent=Number(v)>=90?'90 days completed. You may request MNP, subject to operator rules and verification.':'90 days not completed. Please wait until you complete 90 days.'}
+function adminSearchCustomer(){
+ if(!isAdmin)return;
+ const raw=document.getElementById('adminSearch').value.trim();
+ const q=raw.toLowerCase();
+ const out=document.getElementById('adminSearchResult');
+ if(!q){out.textContent='Please enter a mobile number, UPC code, or Order ID.';return}
+ const digits=q.replace(/\D/g,'');
+ const matches=getOrders().filter(x=>
+  (x.phone||'').replace(/\D/g,'')===digits ||
+  (x.upc||'').toLowerCase()===q ||
+  (x.id||'').toLowerCase()===q
+ );
+ if(!matches.length){out.textContent='No matching customer record found.';return}
+ out.innerHTML=matches.map(x=>{
+  const expiry=x.upcExpiry?new Date(x.upcExpiry+'T23:59:59'):null;
+  const validity=expiry?(expiry>=new Date()?'Not expired':'Expired'):'Not entered';
+  return '<b>Order ID:</b> '+esc(x.id)+
+   '<br><b>Customer:</b> '+esc(x.name)+
+   '<br><b>Mobile:</b> '+esc(x.phone)+
+   '<br><b>Current SIM:</b> '+esc(x.currentNetwork||'Not specified')+
+   '<br><b>New network:</b> '+esc(x.network||'Not specified')+
+   '<br><b>Service:</b> '+esc(x.service||'Not specified')+
+   '<br><b>UPC code:</b> '+esc(x.upc||'Not entered')+
+   '<br><b>UPC expiry:</b> '+esc(x.upcExpiry||'Not entered')+
+   '<br><b>UPC validity:</b> '+esc(validity)+
+   '<br><b>Amount collected:</b> ₹'+esc(x.amount===undefined||x.amount===''?'Not entered':x.amount)+
+   '<br><b>Status:</b> '+esc(x.status)+
+   '<br><b>Customer location:</b> '+(x.location?'<a href="'+esc(x.location)+'" target="_blank" rel="noopener">Open map</a>':'Not shared');
+ }).join('<hr>');
+}
+function adminTrackCustomer(){
+ if(!isAdmin)return;
+ const raw=document.getElementById('adminTrack').value.trim();
+ const q=raw.toLowerCase();
+ const out=document.getElementById('adminTrackResult');
+ if(!q){out.textContent='Please enter an Order ID or mobile number.';return}
+ const digits=q.replace(/\\D/g,'');
+ const matches=getOrders().filter(x=>
+  (x.id||'').toLowerCase()===q ||
+  (x.phone||'').replace(/\\D/g,'')===digits
+ );
+ if(!matches.length){out.textContent='No matching order found. Check the Order ID or mobile number.';return}
+ out.innerHTML=matches.map(x=>{
+  const expiry=x.upcExpiry?new Date(x.upcExpiry+'T23:59:59'):null;
+  const validity=expiry?(expiry>=new Date()?'Valid':'Expired'):'Not entered';
+  const status=x.status==='Completed'?'Completed':'Pending';
+  return '<b>Order ID:</b> '+esc(x.id)+
+   '<br><b>Customer:</b> '+esc(x.name)+
+   '<br><b>Mobile:</b> '+esc(x.phone)+
+   '<br><b>Service:</b> '+esc(x.service||'Not specified')+
+   '<br><b>Network:</b> '+esc(x.currentNetwork||'Not specified')+' → '+esc(x.network||'Not specified')+
+   '<br><b>Order status:</b> <span class="status '+(status==='Completed'?'done':'pending')+'">'+status+'</span>'+
+   '<br><b>UPC validity:</b> '+esc(validity);
+ }).join('<hr>');
+}
+function captureCustomerLocation(){const msg=document.getElementById('locationMsg');if(!navigator.geolocation){msg.textContent='Location is not supported by this browser.';return}msg.textContent='Requesting location permission...';navigator.geolocation.getCurrentPosition(pos=>{customerLocation='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude;msg.textContent='Location captured. It will be included in your WhatsApp request.'},err=>{msg.textContent=err.code===1?'Location permission was denied. You can continue without sharing it.':'Could not get location. Please try again or continue without it.'},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
+function sendRequest(){const name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),currentNetwork=document.getElementById('currentNetwork').value,network=document.getElementById('network').value,service=document.getElementById('service').value;if(!name||!phone){alert('Please enter your name and mobile number.');return}const msg=encodeURIComponent('Hello Sri Kumar Service,\nName: '+name+'\nMobile: '+phone+'\nCurrent SIM operator: '+currentNetwork+'\nChanging to: '+network+'\nService: '+service+(customerLocation?'\nCustomer location: '+customerLocation:'\nCustomer location: Not shared'));window.open('https://wa.me/919398050136?text='+msg,'_blank')}
+function showLogin(){document.getElementById('loginArea').classList.toggle('hidden')}
+function login(){if(document.getElementById('adminPass').value===ADMIN_PASSWORD){isAdmin=true;document.getElementById('loginArea').classList.add('hidden');document.getElementById('adminArea').classList.remove('hidden');document.getElementById('loginToggle').classList.add('hidden');renderOrders()}else{document.getElementById('loginMsg').textContent='Incorrect password. Try again.'}}
+function logout(){isAdmin=false;document.getElementById('adminArea').classList.add('hidden');document.getElementById('loginToggle').classList.remove('hidden');document.getElementById('adminPass').value=''}
+function addOrder(){if(!isAdmin)return;const name=document.getElementById('newName').value.trim(),phone=document.getElementById('newPhone').value.trim();if(!name||!phone){alert('Enter customer name and mobile number.');return}const orders=getOrders(),id='SK'+Date.now().toString().slice(-8);orders.unshift({id,name,phone,currentNetwork:document.getElementById('newCurrentNetwork').value,network:document.getElementById('newNetwork').value,service:document.getElementById('newService').value,status:document.getElementById('newStatus').value,upc:document.getElementById('newUpc').value.trim(),upcExpiry:document.getElementById('newUpcExpiry').value,amount:document.getElementById('newAmount').value,location:document.getElementById('newLocation').value.trim(),createdAt:new Date().toISOString()});saveOrders(orders);document.getElementById('newLocation').value='';document.getElementById('newUpc').value='';document.getElementById('newUpcExpiry').value='';document.getElementById('newAmount').value='';document.getElementById('adminMsg').textContent='Order saved. Customer Order ID: '+id;document.getElementById('newName').value='';document.getElementById('newPhone').value='';renderOrders()}
+function updateStatus(id,status){if(!isAdmin)return;const orders=getOrders();const item=orders.find(x=>x.id===id);if(item){item.status=status;saveOrders(orders);renderOrders()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderOrders(){
+ const orders=getOrders(),body=document.getElementById('ordersBody');
+ body.innerHTML='';
+ if(!orders.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="8" class="small">No customer orders saved yet. Add an order above and tap Save order.</td>';body.appendChild(tr)}
+ orders.forEach(x=>{
+  const tr=document.createElement('tr');
+  const loc=x.location?'<a href="'+esc(x.location)+'" target="_blank" rel="noopener">Open map</a>':'Not shared';
+  const statusClass=x.status==='Completed'?'done':'pending';
+  const statusOptions=['Not Completed','Completed'].map(v=>'<option value="'+v+'" '+(x.status===v?'selected':'')+'>'+v+'</option>').join('');
+  tr.innerHTML=
+   '<td>'+esc(x.id)+'</td>'+ 
+   '<td>'+esc(x.name)+'<br><span class="small">'+esc(x.phone)+'</span></td>'+ 
+   '<td>'+esc(x.currentNetwork||'Not specified')+' → '+esc(x.network||'Not specified')+'</td>'+ 
+   '<td>'+esc(x.service||'Not specified')+'</td>'+ 
+   '<td>'+esc(x.upc||'Not shared')+(x.upcExpiry?'<br><span class="small">Expiry: '+esc(x.upcExpiry)+'</span>':'')+'</td>'+ 
+   '<td class="status '+statusClass+'">'+esc(x.status)+'</td>'+ 
+   '<td>'+loc+'</td>'+ 
+   '<td><select aria-label="Update status for '+esc(x.id)+'" onchange="updateStatus(\''+esc(x.id)+'\',this.value)">'+statusOptions+'</select></td>';
+  body.appendChild(tr);
+ });
+ const completed=orders.filter(x=>x.status==='Completed').length,pending=orders.length-completed,today=new Date().toLocaleDateString();
+ const todays=orders.filter(x=>x.createdAt&&new Date(x.createdAt).toLocaleDateString()===today);
+ document.getElementById('totalCount').textContent=orders.length;
+ document.getElementById('completedCount').textContent=completed;
+ document.getElementById('pendingCount').textContent=pending;
+ document.getElementById('todayCount').textContent=todays.length;
+ document.getElementById('dailyReport').textContent='Today: '+todays.length+' orders | Completed: '+todays.filter(x=>x.status==='Completed').length+' | Pending: '+todays.filter(x=>x.status!=='Completed').length+'. Older orders without a saved date are not included in today’s count.';
+}
+function downloadCSV(){const orders=getOrders(),rows=[['Order ID','Customer','Mobile','Current SIM','New network','Service','UPC code','UPC expiry date','Amount collected','Status','Customer location','Created at'],...orders.map(x=>[x.id,x.name,x.phone,x.currentNetwork||'',x.network,x.service,x.upc||'',x.upcExpiry||'',x.amount||'',x.status,x.location||'',x.createdAt||''])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sri-kumar-customer-report.csv';a.click();URL.revokeObjectURL(url)}
+
+function updateNetworkOptions(currentId,targetId){
+ const current=document.getElementById(currentId);
+ const target=document.getElementById(targetId);
+ if(!current||!target)return;
+ const oldValue=target.value;
+ let choices=[];
+ if(current.value==='Jio') choices=['Airtel'];
+ else if(current.value==='Airtel') choices=['Jio'];
+ else choices=['Jio','Airtel']; // Vi, BSNL and Other
+ target.innerHTML=choices.map(n=>'<option value="'+n+'">'+n+'</option>').join('');
+ if(choices.includes(oldValue)) target.value=oldValue;
+}
+document.addEventListener('DOMContentLoaded',function(){
+ updateNetworkOptions('currentNetwork','network');
+ updateNetworkOptions('newCurrentNetwork','newNetwork');
+});
+</script></body></html>
